@@ -1,78 +1,76 @@
 <?php
-header("Content-Type: application/json");
+/**
+ * Script de Devis - Entreprise SOLA
+ * Optimisé pour l'hébergement LWS
+ */
 
-// Destinataires
-$to = "entreprisesola76@gmail.com";
-$from = "contact@entreprisesolacouverture.fr";
+// Désactiver l'affichage des erreurs pour ne pas casser le format JSON
+error_reporting(0);
+ini_set('display_errors', 0);
 
-// Données du POST
-$name = $_POST['fullName'] ?? 'Inconnu';
-$phone = $_POST['phone'] ?? 'Non fourni';
-$email = $_POST['email'] ?? 'Non fourni';
-$desc = $_POST['projectDescription'] ?? 'Aucune description';
+header("Content-Type: application/json; charset=UTF-8");
+header("Access-Control-Allow-Origin: *");
+
+$to = "devis@entreprisesolacouverture.fr";
+$from = "devis@entreprisesolacouverture.fr";
+
+// Récupération des données
+$name = isset($_POST['fullName']) ? strip_tags($_POST['fullName']) : 'Inconnu';
+$phone = isset($_POST['phone']) ? strip_tags($_POST['phone']) : 'Non fourni';
+$email = !empty($_POST['email']) ? strip_tags($_POST['email']) : 'Non fourni';
+$desc = isset($_POST['projectDescription']) ? strip_tags($_POST['projectDescription']) : 'Aucune description';
 
 $subject = "🏠 Nouveau Devis : " . $name;
 $boundary = md5(time());
 
-// En-têtes pour les mails avec pièces jointes
+// En-têtes optimisés
 $headers = "From: Entreprise SOLA <$from>\r\n";
 $headers .= "Reply-To: $email\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
 
-// Corps du message (HTML)
+// Corps du message
 $message = "--$boundary\r\n";
 $message .= "Content-Type: text/html; charset=\"UTF-8\"\r\n";
-$message .= "Content-Transfer-Encoding: 7bit\r\n\r\n";
+$message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
 
 $message .= "
-<!DOCTYPE html>
-<html lang='fr'>
-<body style='font-family: Arial, sans-serif; line-height: 1.6; color: #333;'>
-    <div style='max-width: 600px; margin: 0 auto; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;'>
-        <div style='background-color: #0f172a; color: white; padding: 20px; text-align: center;'>
-            <h1 style='margin: 0;'>Entreprise SOLA</h1>
-        </div>
-        <div style='padding: 20px;'>
-            <h2 style='color: #1e293b;'>Nouvelle Demande de Devis</h2>
-            <hr style='border: 0; border-top: 1px solid #eee;'>
-            <p><strong>Client :</strong> $name</p>
-            <p><strong>Téléphone :</strong> $phone</p>
-            <p><strong>Email :</strong> $email</p>
-            <div style='background: #f8fafc; padding: 15px; border-radius: 5px; margin-top: 15px;'>
-                <p><strong>Description du projet :</strong></p>
-                <p style='white-space: pre-wrap;'>$desc</p>
-            </div>
-        </div>
-        <div style='text-align: center; padding: 20px; font-size: 12px; color: #999;'>
-            Envoyé depuis le site entreprisesolacouverture.fr
-        </div>
+<div style='font-family: Arial, sans-serif; color: #333; max-width: 600px;'>
+    <h2 style='color: #0f172a;'>Nouvelle demande de devis</h2>
+    <p><strong>Nom :</strong> $name</p>
+    <p><strong>Téléphone :</strong> $phone</p>
+    <p><strong>Email :</strong> $email</p>
+    <div style='background: #f1f5f9; padding: 15px; border-radius: 5px;'>
+        <p><strong>Projet :</strong></p>
+        <p style='white-space: pre-wrap;'>$desc</p>
     </div>
-</body>
-</html>\r\n";
+</div>\r\n";
 
 // Gestion des images
-foreach ($_FILES as $file) {
-    if ($file['error'] == UPLOAD_ERR_OK) {
-        $filename = $file['name'];
-        $temp_name = $file['tmp_name'];
-        $content = file_get_contents($temp_name);
-        $encoded_content = chunk_split(base64_encode($content));
-
-        $message .= "--$boundary\r\n";
-        $message .= "Content-Type: application/octet-stream; name=\"$filename\"\r\n";
-        $message .= "Content-Transfer-Encoding: base64\r\n";
-        $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
-        $message .= $encoded_content . "\r\n";
+if (!empty($_FILES)) {
+    foreach ($_FILES as $file) {
+        if ($file['error'] === UPLOAD_ERR_OK) {
+            $filename = $file['name'];
+            $content = chunk_split(base64_encode(file_get_contents($file['tmp_name'])));
+            $type = $file['type'];
+            
+            $message .= "--$boundary\r\n";
+            $message .= "Content-Type: $type; name=\"$filename\"\r\n";
+            $message .= "Content-Transfer-Encoding: base64\r\n";
+            $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
+            $message .= $content . "\r\n";
+        }
     }
 }
 
 $message .= "--$boundary--";
 
-// Envoi
-if (mail($to, $subject, $message, $headers)) {
-    echo json_encode(["success" => true]);
+// Envoi avec le paramètre -f pour l'authentification (critique sur LWS)
+$success = mail($to, $subject, $message, $headers, "-f$from");
+
+if ($success) {
+    echo json_encode(["success" => true, "message" => "Devis envoyé avec succès !"]);
 } else {
-    echo json_encode(["success" => false, "error" => "Erreur lors de l'envoi de l'email."]);
+    echo json_encode(["success" => false, "error" => "Le serveur n'a pas pu envoyer l'email. Vérifiez que devis@entreprisesolacouverture.fr est bien configuré."]);
 }
 ?>

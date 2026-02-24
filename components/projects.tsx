@@ -100,11 +100,11 @@ export default function Projects() {
               key={project.id}
               className="group relative rounded-[2.5rem] bg-white transition-all duration-700 hover:-translate-y-4 hover:shadow-[0_40px_80px_-15px_rgba(26,54,93,0.2)] overflow-hidden border border-slate-100"
             >
-              <div className="relative h-80 overflow-hidden">
+              <div className="relative aspect-[3/4] sm:aspect-square overflow-hidden bg-slate-100 flex items-center justify-center">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                  className="w-full h-full object-cover object-top transition-transform duration-1000 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 transition-all duration-500 group-hover:opacity-100" />
 
@@ -194,49 +194,68 @@ export default function Projects() {
           </DialogDescription>
           {selectedProject && (
             <div className="flex flex-col">
-              <div className="grid md:grid-cols-2">
+              <div className="grid grid-cols-2 bg-slate-50 border-b border-slate-100 h-[50vh] md:h-[600px]">
                 {/* Before */}
-                <div className="relative aspect-[4/3] md:aspect-square group cursor-crosshair">
-                  <img src={selectedProject.before} alt="Avant" className="h-full w-full object-cover" />
-                  <div className="hidden md:block absolute top-6 left-6 glass px-6 py-2 rounded-full">
-                    <span className="text-xs font-black uppercase tracking-widest text-white">Avant</span>
+                <div className="relative flex items-center justify-center bg-slate-200/30 border-r border-slate-100">
+                  <div className="absolute top-2 left-2 md:top-6 md:left-6 px-3 py-1 md:px-5 md:py-2 rounded-full bg-slate-900/90 shadow-xl z-10">
+                    <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-white whitespace-nowrap">Avant</span>
                   </div>
+                  <img
+                    src={selectedProject.before}
+                    alt="Avant"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 {/* After */}
-                <div className="relative aspect-[4/3] md:aspect-square group cursor-crosshair border-l border-white/20">
-                  <img src={selectedProject.image} alt="Après" className="h-full w-full object-cover" />
-                  <div className="hidden md:block absolute top-6 right-6 bg-primary px-6 py-2 rounded-full shadow-lg">
-                    <span className="text-xs font-black uppercase tracking-widest text-white">Après</span>
+                <div className="relative flex items-center justify-center bg-white">
+                  <div className="absolute top-2 right-2 md:top-6 md:right-6 px-3 py-1 md:px-5 md:py-2 rounded-full bg-primary/90 shadow-xl z-10">
+                    <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-white whitespace-nowrap">Après</span>
                   </div>
+                  <img
+                    src={selectedProject.image}
+                    alt="Après"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
               </div>
 
-              <div className="p-10 space-y-6">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                  <div>
-                    <h2 className="text-3xl font-black text-slate-900 uppercase tracking-tighter mb-2">
-                      {selectedProject.title}
-                    </h2>
-                    <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-12 rounded-full bg-primary" />
-                      <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
+              {/* Labels Avant/Après en dessous des images */}
+              <div className="grid grid-cols-2 text-center bg-white py-4 border-b border-slate-100">
+                <div className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
+                  📷 État Avant
+                </div>
+                <div className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">
+                  ✨ Résultat Après
+                </div>
+              </div>
+
+              <div className="p-8 md:p-12 space-y-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <span className="h-1 w-10 rounded-full bg-primary" />
+                      <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">
                         {selectedProject.category}
                       </span>
                     </div>
+                    <h2 className="text-4xl md:text-5xl font-black text-slate-900 uppercase tracking-tighter leading-none">
+                      {selectedProject.title}
+                    </h2>
                   </div>
                   <Button
-                    className="rounded-full bg-slate-900 text-white font-bold px-8"
+                    className="rounded-full bg-slate-900 text-white font-bold px-10 py-7 h-auto text-lg hover:bg-primary transition-all shadow-xl hover:shadow-primary/20"
                     asChild
                   >
                     <a href="#contact" onClick={() => setSelectedProject(null)}>
-                      Projet Similaire <ArrowRight className="ml-2 h-4 w-4" />
+                      Demander ce résultat <ArrowRight className="ml-2 h-5 w-5" />
                     </a>
                   </Button>
                 </div>
 
-                <div className="bg-slate-50 p-8 rounded-[2rem] border border-slate-100">
-                  <p className="text-lg font-bold text-slate-600 leading-relaxed italic">
-                    {selectedProject.details}
+                <div className="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-100 relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-2 h-full bg-primary/20" />
+                  <p className="text-xl md:text-2xl font-medium text-slate-700 leading-relaxed italic pr-4">
+                    "{selectedProject.details}"
                   </p>
                 </div>
               </div>
@@ -247,4 +266,3 @@ export default function Projects() {
     </section>
   );
 }
-

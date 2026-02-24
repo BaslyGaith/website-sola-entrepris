@@ -24,8 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Configuration email
-$destinataire = "bmohamedgaith@gmail.com";
-$expediteur = "contact@entreprisesolacouverture.fr";
+$destinataire = "devis@entreprisesolacouverture.fr";
+$expediteur = "devis@entreprisesolacouverture.fr";
 
 // Récupération et nettoyage des données
 $nom = isset($_POST['nom']) ? strip_tags(trim($_POST['nom'])) : '';

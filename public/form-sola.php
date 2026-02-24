@@ -19,8 +19,8 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 // Configuration
-$to = "entreprisesola76@gmail.com";
-$from = "contact@entreprisesolacouverture.fr";
+$to = "devis@entreprisesolacouverture.fr";
+$from = "devis@entreprisesolacouverture.fr";
 
 // Get form data
 $nom = isset($_POST['nom']) ? htmlspecialchars($_POST['nom']) : 'Inconnu';

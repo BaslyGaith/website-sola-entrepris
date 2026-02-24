@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 // CONFIGURATION
 $apiKey = "API_Key_Waiting_for__zid hné key mta3 resend";
-$to = "entreprisesola76@gmail.com";
+$to = "devis@entreprisesolacouverture.fr";
 $from = "onboarding@resend.dev"; // Email autorisé par Resend pour les tests
 
 // RÉCUPÉRATION DES DONNÉES

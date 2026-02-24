@@ -1,59 +1,68 @@
-# Site Web Entreprise Sola
+# 🏠 Entreprise SOLA - Site Vitrine Professionnel
 
-Ce projet est le site vitrine pour l'entreprise de couverture "Entreprise Sola". Il est construit avec **Next.js** et optimisé pour un hébergement mutualisé standard (LWS) grâce à un export statique et un backend PHP pour le formulaire de contact.
+[Version Française](#français) | [English Version](#english)
 
-## 🚀 Prérequis
+---
 
-Avant de commencer, assurez-vous d'avoir installé :
-- [Node.js](https://nodejs.org/) (Version 18 ou supérieure recommandée)
-- npm (généralement inclus avec Node.js)
+<a name="français"></a>
+## 🇫🇷 Français
 
-## 🛠️ Installation et Lancement Local
+### À propos du projet
+Développement d'un site web moderne et performant pour l'**Entreprise SOLA**, spécialiste en couverture et zinguerie à Rambouillet (78), France. 
 
-Pour travailler sur le projet en local sur votre ordinateur :
+L'objectif était de créer une interface premium pour présenter les services de l'artisan, ses réalisations (avant/après) et automatiser la prise de rendez-vous pour les devis.
 
-1.  **Cloner le projet** (si ce n'est pas déjà fait) :
-    ```bash
-    git clone https://github.com/BaslyGaith/SolaEntreprise.git
-    cd SolaEntreprise
-    ```
+### 🚀 Technologies utilisées
+* **Frontend :** Next.js 15 (React 19)
+* **Styling :** Tailwind CSS
+* **Animations :** Framer Motion
+* **Composants :** Radix UI / Shadcn UI
+* **Icônes :** Lucide React
+* **Backend :** PHP (pour la gestion des mails sécurisée) & FormSubmit
 
-2.  **Installer les dépendances** :
-    ```bash
-    npm install
-    ```
+### ✨ Fonctionnalités clés
+* **SEO Local Optimisé :** Domination des mots-clés "Couvreur Rambouillet".
+* **Galerie Interactive :** Comparaison innovante "Avant/Après" des chantiers.
+* **Formulaire Pro :** Envoi de devis avec pièces jointes (photos des toits).
+* **Responsive Design :** Navigation fluide sur mobile, tablette et desktop.
+* **Score Performance :** Temps de chargement ultra-rapide via export statique.
 
-3.  **Lancer le serveur de développement** :
-    ```bash
-    npm run dev
-    ```
-    Le site sera accessible sur [http://localhost:3000](http://localhost:3000).
+### 🔗 Démo en direct
+[www.entreprisesolacouverture.fr](https://www.entreprisesolacouverture.fr)
 
-## 📦 Construction pour la Production (LWS)
+---
 
-Ce projet est configuré pour générer un site statique (HTML/CSS/JS) compatible avec n'importe quel hébergement (LWS "Perso", etc.).
+<a name="english"></a>
+## 🇺🇸 English
 
-1.  **Générer le site** :
-    ```bash
-    npm run build
-    ```
-    Cette commande va créer un dossier nommé `out/` à la racine du projet.
+### About the Project
+Development of a high-performance, modern website for **Entreprise SOLA**, a roofing and zinc work specialist based in Rambouillet, France.
 
-    > **Note :** La configuration `output: 'export'` est déjà active dans `next.config.mjs`.
+The goal was to build a premium interface to showcase the craftsman's expertise, display project transformations (before/after), and automate lead generation through a custom quote request system.
 
-## 🌍 Déploiement sur LWS
+### 🚀 Tech Stack
+* **Frontend:** Next.js 15 (React 19)
+* **Styling:** Tailwind CSS
+* **Animations:** Framer Motion
+* **Components:** Radix UI / Shadcn UI
+* **Icons:** Lucide React
+* **Backend:** PHP (Safe mail handling) & FormSubmit
 
-Une fois le dossier `out/` généré :
+### ✨ Key Features
+* **Local SEO Optimized:** Targeted keywords for the Rambouillet region.
+* **Interactive Gallery:** Innovative "Before/After" comparison tool for roofing projects.
+* **Pro Quote Form:** Multi-file upload support for project photos.
+* **Full Responsive:** Seamless experience across all devices.
+* **Performance:** Blazing fast load times via static export.
 
-1.  Ouvrez votre client FTP (FileZilla).
-2.  Connectez-vous à votre hébergement LWS (`entreprise-sola.fr`).
-3.  Allez dans le dossier `public_html` (ou `www`).
-4.  **Supprimez** le fichier `index.php` par défaut s'il existe.
-5.  **Transférez TOUT le contenu** du dossier `out/` (fichiers et dossiers) vers le dossier `public_html` du serveur.
+### 🔗 Live Demo
+[www.entreprisesolacouverture.fr](https://www.entreprisesolacouverture.fr)
 
-### 📧 Formulaire de Contact
+---
 
-Le formulaire de contact utilise un script PHP (`public/send-email.php`) pour l'envoi d'emails, car LWS supporte nativement PHP.
-Ce fichier est automatiquement inclus dans le dossier `out/` lors du build et sera transféré avec le reste du site.
+### 📸 Screenshots
+*(Ajoutez vos images dans un dossier /screenshots pour les afficher ici)*
+![Home Page](https://www.entreprisesolacouverture.fr/logoG-removebg-preview.png)
 
-Assurez-vous que l'adresse email de réception dans `public/send-email.php` est correcte avant de déployer.
+---
+**License:** All rights reserved. Reproduction forbidden.

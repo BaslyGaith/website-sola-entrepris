@@ -34,7 +34,7 @@ if (empty($nom) || empty($tel)) {
 }
 
 // Configuration
-$destinataire = "entreprisesola76@gmail.com";
+$destinataire = "devis@entreprisesolacouverture.fr";
 $sujet = "Nouveau Devis - " . $nom;
 
 // Message simple
@@ -45,7 +45,7 @@ $message .= "Email: " . ($mail ? $mail : 'Non fourni') . "\n";
 $message .= "Projet: " . $projet . "\n";
 
 // Headers
-$headers = "From: contact@entreprisesolacouverture.fr\r\n";
+$headers = "From: devis@entreprisesolacouverture.fr\r\n";
 if ($mail) {
     $headers .= "Reply-To: " . $mail . "\r\n";
 }
